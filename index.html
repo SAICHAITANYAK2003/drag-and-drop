@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="index.css" rel="stylesheet" type="text/tailwindcss" />
+  </head>
+  <body>
+    <div class="h-screen bg-[#0b0423] flex items-center justify-center gap-15">
+      <!-- left -->
+      <div
+        id="leftbox"
+        class="w-[300px] min-h-[400px] m-20px border border-dashed border-[#fff] p-10"
+      >
+        <div
+          class="text-white flex items-center bg-pink-500 p-4 cursor-grab rounded-md mb-5 card"
+          draggable="true"
+        >
+          <img src="drag_drop_icon.png" class="w-4" />
+          <p class="ml-10">List item</p>
+        </div>
+        <div
+          class="text-white flex items-center bg-pink-500 p-4 cursor-grab rounded-md mb-5 card"
+          draggable="true"
+        >
+          <img src="drag_drop_icon.png" class="w-4" />
+          <p class="ml-10">List item</p>
+        </div>
+        <div
+          class="text-white flex items-center bg-pink-500 p-4 cursor-grab rounded-md mb-5 card"
+          draggable="true"
+        >
+          <img src="drag_drop_icon.png" class="w-4" />
+          <p class="ml-10">List item</p>
+        </div>
+        <div
+          class="text-white flex items-center bg-pink-500 p-4 cursor-grab rounded-md mb-5 card"
+          draggable="true"
+        >
+          <img src="drag_drop_icon.png" class="w-4" />
+          <p class="ml-10">List item</p>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div
+        id="rightbox"
+        class="w-[300px] min-h-[400px] m-20px border border-dashed border-[#fff] p-10"
+      ></div>
+    </div>
+
+    <script>
+      let cards = document.getElementsByClassName("card");
+      let rightbox = document.getElementById("rightbox");
+      let leftbox = document.getElementById("leftbox");
+
+      let selected = null;
+
+      for (card of cards) {
+        card.addEventListener("dragstart", (e) => {
+          selected = e.target;
+        });
+      }
+
+      rightbox.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      rightbox.addEventListener("drop", (e) => {
+        rightbox.appendChild(selected);
+        selected = null;
+      });
+
+      leftbox.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      leftbox.addEventListener("drop", (e) => {
+        leftbox.appendChild(selected);
+        selected = null;
+      });
+    </script>
+  </body>
+</html>
